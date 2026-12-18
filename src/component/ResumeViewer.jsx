@@ -73,7 +73,7 @@ const ResumeViewer = () => {
 
               <div className="flex items-center gap-3 w-full sm:w-auto">
                 <a
-                  href="/updated_resume.pdf"
+                  href="/kailasam%20resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-2xl bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all flex items-center justify-center"
@@ -82,8 +82,8 @@ const ResumeViewer = () => {
                   <ExternalLink size={20} />
                 </a>
                 <a
-                  href="/updated_resume.pdf"
-                  download
+                  href="/kailasam%20resume.pdf"
+                  download="Kailasam_Resume.pdf"
                   className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-[#C4D613] text-black px-6 py-3.5 rounded-2xl text-sm font-black hover:bg-[#C4D613]/80 transition-all shadow-xl shadow-yellow-400/10"
                 >
                   <Download size={20} />
@@ -102,7 +102,7 @@ const ResumeViewer = () => {
             {/* PDF Viewer Container */}
             <div className="relative w-full h-[600px] md:h-[800px] bg-[#111]" data-lenis-prevent>
               <iframe
-                src="/updated_resume.pdf#view=FitH&toolbar=0&navpanes=0"
+                src="/kailasam%20resume.pdf#view=FitH&toolbar=0&navpanes=0"
                 className="w-full h-full border-none"
                 title="Resume Preview"
                 loading="lazy"
