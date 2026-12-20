@@ -553,22 +553,45 @@ const ChatbotDemo = () => {
  };
 
 
+/* ── Iframe Demo with Loading Indicator ── */
+const IframeDemo = ({ src, title }) => {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(true);
+  }, [src]);
+
+  return (
+    <div className="relative w-full h-[500px] sm:h-[600px] rounded-xl overflow-hidden border border-white/10 bg-gray-950">
+      {loading && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-gray-950">
+          <div className="relative flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full border-2 border-white/10 border-t-[#C4D613] animate-spin" />
+            <div className="absolute w-6 h-6 rounded-full border-2 border-white/10 border-b-[#0367FB] animate-spin [animation-direction:reverse] [animation-duration:1.2s]" />
+          </div>
+          <div className="text-center">
+            <p className="text-white text-sm font-bold tracking-wide">Loading live demo...</p>
+            <p className="text-gray-500 text-xs mt-1">{title}</p>
+          </div>
+        </div>
+      )}
+      <iframe
+        src={src}
+        className={`w-full h-full border-none bg-white transition-opacity duration-300 ${loading ? "opacity-0" : "opacity-100"}`}
+        title={title}
+        onLoad={() => setLoading(false)}
+      />
+    </div>
+  );
+};
+
 /* ── Content map ── */
 const getDemoContent = (project) => {
   const t = project.title.toLowerCase();
   if (t.includes("spotify")) return { label: "Music Player", component: <SpotifyDemo /> };
   if (t.includes("web analyzer")) return { 
     label: "Web App", 
-    component: (
-      <div className="w-full h-[500px] sm:h-[600px] rounded-xl overflow-hidden border border-white/10 bg-white">
-        <iframe 
-          src="https://webanalyze.netlify.app/" 
-          className="w-full h-full border-none"
-          title="Web Analyzer Demo"
-          loading="lazy"
-        />
-      </div>
-    ) 
+    component: <IframeDemo src="https://webanalyze.netlify.app/" title="Web Analyzer Demo" /> 
   };
   if (t.includes("parking")) return { label: "Parking App", component: <ParkingDemo /> };
   if (t.includes("project")) return { label: "Task Board", component: <ProjectMgmtDemo /> };
@@ -576,57 +599,21 @@ const getDemoContent = (project) => {
   if (t.includes("farmer app")) return { label: "Agri Tech", component: <FarmerAppDemo /> };
   if (t.includes("farmer scheme")) return { 
     label: "Website", 
-    component: (
-      <div className="w-full h-[500px] sm:h-[600px] rounded-xl overflow-hidden border border-white/10 bg-white">
-        <iframe 
-          src="https://farmerschemes.netlify.app/" 
-          className="w-full h-full border-none"
-          title="Farmer Scheme Demo"
-          loading="lazy"
-        />
-      </div>
-    ) 
+    component: <IframeDemo src="https://farmerschemes.netlify.app/" title="Farmer Scheme Demo" /> 
   };
   if (t.includes("todotask")) return { 
     label: "Web App", 
-    component: (
-      <div className="w-full h-[500px] sm:h-[600px] rounded-xl overflow-hidden border border-white/10 bg-white">
-        <iframe 
-          src="https://sktodotech.netlify.app/" 
-          className="w-full h-full border-none"
-          title="TodoTask Demo"
-          loading="lazy"
-        />
-      </div>
-    ) 
+    component: <IframeDemo src="https://sktodotech.netlify.app/" title="TodoTask Demo" /> 
   };
   if (t.includes("chatbot")) return { label: "AI Assistant", component: <ChatbotDemo /> };
   if (t.includes("village connect")) return { label: "Community App", component: <VillageConnectDemo /> };
   if (t.includes("codepush")) return {
     label: "Web App",
-    component: (
-      <div className="w-full h-[500px] sm:h-[600px] rounded-xl overflow-hidden border border-white/10 bg-white">
-        <iframe
-          src="https://codepushs.netlify.app/"
-          className="w-full h-full border-none"
-          title="CodePush Console Demo"
-          loading="lazy"
-        />
-      </div>
-    )
+    component: <IframeDemo src="https://codepushs.netlify.app/" title="CodePush Console Demo" />
   };
   if (t.includes("expense tracker")) return {
     label: "Web App",
-    component: (
-      <div className="w-full h-[500px] sm:h-[600px] rounded-xl overflow-hidden border border-white/10 bg-white">
-        <iframe
-          src="http://skmar.netlify.app/"
-          className="w-full h-full border-none"
-          title="Expense Tracker Demo"
-          loading="lazy"
-        />
-      </div>
-    )
+    component: <IframeDemo src="https://skmar.netlify.app/" title="Expense Tracker Demo" />
   };
   return { label: "Demo", component: <p className="text-gray-400 p-4">Demo coming soon.</p> };
 };

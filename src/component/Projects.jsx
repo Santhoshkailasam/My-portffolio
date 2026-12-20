@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { ExternalLink, Github, MonitorPlay, BookOpen } from "lucide-react";
+import { ExternalLink, Github, MonitorPlay, BookOpen, Play } from "lucide-react";
 import DemoModal from "./DemoModal";
 import CaseStudy from "./CaseStudy";
 import Skeleton from "./Skeleton";
@@ -126,6 +126,7 @@ const Projectslist = [
     image: "/village_connect_ui.png",
     btn: "View Project",
     link: "https://github.com/Santhoshkailasam/Village-Connect",
+    playStoreLink: "https://play.google.com/store/apps/details?id=com.monakin.Villageconnect",
     challenge: "Optimizing app performance for low-end devices and ensuring reliable offline functionality in remote areas.",
     techDescription: "React Native, Redux, and Firebase for real-time synchronization and offline data persistence.",
     outcome: "Successfully deployed a robust mobile solution that bridges the digital gap for over 500+ rural users."
@@ -152,8 +153,8 @@ const Projectslist = [
       "A smart real-time personal finance manager with live Firebase sync. Tracks monthly income, expenses, and balance across categories like Food, Transport, and Salary — with UPI, Card, and Cash filters, transaction reports, and PWA support.",
     image: "/expense_tracker_preview.png",
     btn: "View Project",
-    link: "http://skmar.netlify.app/",
-    liveLink: "http://skmar.netlify.app/",
+    link: "https://skmar.netlify.app/",
+    liveLink: "https://skmar.netlify.app/",
     type: "website",
     isFeatured: true,
     challenge: "Designing a real-time financial dashboard that handles multi-category transaction filtering, monthly aggregations, and report generation without page reloads.",
@@ -360,6 +361,17 @@ const Projects = () => {
                       >
                         <Github size={16} />
                         Source
+                      </a>
+                    )}
+                    {project.playStoreLink && (
+                      <a
+                        href={project.playStoreLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 bg-emerald-600 text-white px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl text-[10px] sm:text-sm font-bold hover:bg-emerald-500 transition-all duration-300 shadow-xl shadow-emerald-500/20"
+                      >
+                        <Play size={16} className="fill-current" />
+                        Play Store
                       </a>
                     )}
                     <button
