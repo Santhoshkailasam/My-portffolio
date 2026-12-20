@@ -319,7 +319,7 @@ const Projects = () => {
 
               {/* Content Overlay - Revealed on Hover */}
               <motion.div
-                className="absolute inset-0 bg-gray-950/96 p-3 sm:p-10 flex flex-col justify-center sm:justify-end items-start text-left z-30"
+                className="absolute inset-0 bg-gray-950/96 p-4 sm:p-6 lg:p-8 flex flex-col justify-center sm:justify-end items-start text-left z-30"
                 initial={{ opacity: 0, y: 20 }}
                 animate={
                   isMobile
@@ -330,26 +330,26 @@ const Projects = () => {
                 transition={{ duration: 0.4, ease: "easeOut" }}
               >
                 <div className="w-full">
-                  <div className="mb-1 sm:mb-4">
+                  <div className="mb-1.5 sm:mb-3">
                     <span className="text-[#C4D613] text-[10px] font-black uppercase tracking-[0.2em]">Featured Project</span>
-                    <h3 className="text-white font-black text-lg sm:text-3xl mt-0 sm:mt-1 tracking-tight">
+                    <h3 className="text-white font-black text-lg sm:text-2xl lg:text-3xl mt-0 sm:mt-1 tracking-tight">
                       {project.title}
                     </h3>
                   </div>
 
-                  <p className="text-gray-400 mb-2 sm:mb-8 text-[10px] sm:text-sm md:text-base leading-relaxed font-medium line-clamp-2 sm:line-clamp-4">
+                  <p className="text-gray-400 mb-3 sm:mb-6 text-[11px] sm:text-xs lg:text-sm leading-relaxed font-medium line-clamp-2 sm:line-clamp-3 lg:line-clamp-4">
                     {project.description}
                   </p>
 
-                  <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+                  <div className={project.playStoreLink ? "grid grid-cols-2 lg:flex lg:flex-nowrap items-center gap-2" : "flex items-center gap-2 sm:gap-3 flex-wrap"}>
                     {project.liveLink ? (
                       <a
                         href={project.liveLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 bg-[#0367FB] text-white px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl text-[10px] sm:text-sm font-bold hover:bg-[#0367FB]/80 transition-all duration-300 shadow-xl shadow-blue-500/20"
+                        className="flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap bg-[#0367FB] text-white px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl lg:rounded-2xl text-[11px] sm:text-xs lg:text-sm font-bold hover:bg-[#0367FB]/80 transition-all duration-300 shadow-xl shadow-blue-500/20"
                       >
-                        <ExternalLink size={16} />
+                        <ExternalLink size={15} className="shrink-0" />
                         Live Demo
                       </a>
                     ) : (
@@ -357,9 +357,9 @@ const Projects = () => {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 bg-[#0367FB] text-white px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl text-[10px] sm:text-sm font-bold hover:bg-[#0367FB]/80 transition-all duration-300 shadow-xl shadow-blue-500/20"
+                        className="flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap bg-[#0367FB] text-white px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl lg:rounded-2xl text-[11px] sm:text-xs lg:text-sm font-bold hover:bg-[#0367FB]/80 transition-all duration-300 shadow-xl shadow-blue-500/20"
                       >
-                        <Github size={16} />
+                        <Github size={15} className="shrink-0" />
                         Source
                       </a>
                     )}
@@ -368,24 +368,24 @@ const Projects = () => {
                         href={project.playStoreLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 bg-emerald-600 text-white px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl text-[10px] sm:text-sm font-bold hover:bg-emerald-500 transition-all duration-300 shadow-xl shadow-emerald-500/20"
+                        className="flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap bg-emerald-600 text-white px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl lg:rounded-2xl text-[11px] sm:text-xs lg:text-sm font-bold hover:bg-emerald-500 transition-all duration-300 shadow-xl shadow-emerald-500/20"
                       >
-                        <Play size={16} className="fill-current" />
+                        <Play size={14} className="fill-current shrink-0" />
                         Play Store
                       </a>
                     )}
                     <button
                       onClick={(e) => openDemo(e, project)}
-                      className="flex items-center gap-2 bg-[#C4D613] text-black px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl text-[10px] sm:text-sm font-black hover:bg-[#C4D613]/80 transition-all duration-300 shadow-xl shadow-yellow-400/20 cursor-pointer"
+                      className="flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap bg-[#C4D613] text-black px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl lg:rounded-2xl text-[11px] sm:text-xs lg:text-sm font-black hover:bg-[#C4D613]/80 transition-all duration-300 shadow-xl shadow-yellow-400/20 cursor-pointer"
                     >
-                      <MonitorPlay size={16} />
+                      <MonitorPlay size={15} className="shrink-0" />
                       Demo
                     </button>
                     <button
                       onClick={(e) => openCaseStudy(e, project)}
-                      className="flex items-center gap-2 bg-white/5 border border-white/10 text-white px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl text-[10px] sm:text-sm font-bold hover:bg-white/10 transition-all duration-300"
+                      className="flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap bg-white/5 border border-white/10 text-white px-3 py-2 lg:px-4 lg:py-2.5 rounded-xl lg:rounded-2xl text-[11px] sm:text-xs lg:text-sm font-bold hover:bg-white/10 transition-all duration-300"
                     >
-                      <BookOpen size={16} />
+                      <BookOpen size={15} className="shrink-0" />
                       Case Study
                     </button>
                   </div>
