@@ -2,6 +2,7 @@ import React from "react";
 import { TypeAnimation } from "react-type-animation";
 import { motion, useInView } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
+import { FileText } from "lucide-react";
 const Hero = ({ setShowResume }) => {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.3, once: true });
@@ -21,9 +22,12 @@ const Hero = ({ setShowResume }) => {
       transition: { duration: 1, ease: "easeOut", delay: 0.9 } // slow entrance
     },
     hover: {
-      scale: 1.03,
-      boxShadow: "0 0 12px rgba(3, 103, 251, 0.4)",
-      transition: { duration: 0.2, ease: "easeOut" } // fast hover in/out
+      scale: 1.02,
+      transition: { duration: 0.2, ease: "easeOut" }
+    },
+    tap: {
+      scale: 0.98,
+      transition: { duration: 0.1 }
     }
   };
   const blurText = {
@@ -74,11 +78,12 @@ const Hero = ({ setShowResume }) => {
 
         {/* button */}
         <motion.button
-          className="bg-[#0367FB] text-white p-2 rounded-md mt-[30px] cursor-pointer"
+          className="mt-6 group relative inline-flex items-center justify-center gap-2 bg-[#0367FB] text-white py-2.5 px-5 rounded-xl text-sm font-bold overflow-hidden transition-all cursor-pointer"
           variants={buttonVariants}
           initial="initial"
           whileInView="animate"
           whileHover="hover"
+          whileTap="tap"
           viewport={{ once: true, amount: 0.3 }}
           onClick={() => {
             setShowResume(true);
@@ -90,7 +95,9 @@ const Hero = ({ setShowResume }) => {
             }, 100);
           }}
         >
-          View Resume
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+          <FileText size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <span>View Resume</span>
         </motion.button>
       </div>
 

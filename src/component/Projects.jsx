@@ -7,56 +7,6 @@ import Skeleton from "./Skeleton";
 
 const Projectslist = [
   {
-    id: 1,
-    title: "Web Analyzer Speed Genius",
-    description:
-      "A high-performance web performance analyzer that provides real-time auditing, historical trends, and AI-driven optimization suggestions to boost site speed and SEO metrics.",
-    image: "/speed_genius.png",
-    btn: "View Project",
-    link: "https://github.com/Santhoshkailasam/web-performance",
-    type: "website",
-    isFeatured: true,
-    challenge: "Developing a real-time auditing engine that can analyze large websites in seconds without impacting the user's browser performance.",
-    techDescription: "Built with Next.js for SSR, Tailwind for styling, and specialized performance APIs for deep-level auditing.",
-    outcome: "Achieved 100/100 Lighthouse scores across the board and helped users improve their site speed by an average of 40%."
-  },
-  {
-    id: 2,
-    title: "Spotify clone",
-    description:
-      "A sleek Spotify clone built with React Native, featuring smooth navigation and an intuitive UI. Ideal for showcasing front-end mobile development skills.",
-    image: "/spotify_new.png",
-    btn: "View Project",
-    link: "https://github.com/Santhoshkailasam/Spotifyclone",
-    challenge: "Synchronizing complex audio states across multiple screens while maintaining 60FPS animations and transitions.",
-    techDescription: "React Native with Expo, using react-native-reanimated for fluid physics-based animations.",
-    outcome: "A fully functional music player with real-time progress tracking, gesture controls, and zero-latency audio switching."
-  },
-  {
-    id: 3,
-    title: "Parking App",
-    description:
-      "Parking App is a user-friendly React Native frontend with a home screen showing nearby spots and a booking system to reserve spaces.",
-    image: "/parking_new.png",
-    btn: "View Project",
-    link: "https://github.com/Santhoshkailasam/Parkingapp",
-    challenge: "Implementing a real-time availability tracking system with geofencing to notify users of nearby parking spots.",
-    techDescription: "React Native, Google Maps API, and Firebase for real-time data synchronization.",
-    outcome: "Successfully reduced parking search time for beta users by 25% through predictive spot identification."
-  },
-  {
-    id: 4,
-    title: "Project Management",
-    description:
-      "A React Native + Node.js + MongoDB based project management app for creating projects, assigning tasks, tracking progress, and managing team workflows.",
-    image: "/project_mgmt_new.png",
-    btn: "View Project",
-    link: "https://github.com/Santhoshkailasam/Project-management.git",
-    challenge: "Designing a flexible task hierarchy and notification system that scales with team size without overwhelming users.",
-    techDescription: "MERN Stack (MongoDB, Express, React Native, Node.js) with Socket.io for live updates.",
-    outcome: "Streamlined team workflows, resulting in a 15% increase in task completion rates during internal testing."
-  },
-  {
     id: 5,
     title: "90s Mobile App",
     description:
@@ -92,19 +42,6 @@ const Projectslist = [
     challenge: "Integrating diverse APIs (Weather, Market Prices) into a cohesive offline-first mobile experience.",
     techDescription: "React Native, Redux for state management, and integration with multiple third-party ag-tech APIs.",
     outcome: "Empowered farmers with real-time market data, leading to better crop pricing decisions."
-  },
-  {
-    id: 8,
-    title: "TodoTask",
-    description:
-      "A high-performance task management web application built with React and Node.js. It features a modern UI with real-time updates, task categorization, and priority tracking.",
-    image: "/todotask_preview.png",
-    btn: "View Project",
-    link: "https://github.com/Santhoshkailasam/sktech-Todo.git",
-    type: "website",
-    challenge: "Building a highly responsive drag-and-drop interface for task prioritization that stays synced across devices.",
-    techDescription: "React, Node.js, and Framer Motion for premium UI interactions.",
-    outcome: "A high-performance productivity tool with sub-100ms interaction latency."
   },
   {
     id: 9,
